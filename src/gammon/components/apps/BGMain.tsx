@@ -99,6 +99,7 @@ const gameConfSet = {
     },
 }
 type RuleLabel = keyof typeof gameConfSet
+type PlayMode = 'computer' | 'local' | 'custom'
 type BGMainState = BGMainConfState | BGMainPlayState
 type _BGMainState = {
     autoOp: { red: boolean; white: boolean }
@@ -148,6 +149,44 @@ export function BGMain(props: BGMainProps) {
         },
     }
     const [state, setState] = useState<BGMainState>(initialConf)
+
+    function startGame(conf: BGMainConfState, mode: PlayMode) {
+        const quickConf: BGMainConfState =
+            mode === 'custom'
+                ? conf
+                : {
+                      ...conf,
+                      selected: '3pt',
+                      score: { redScore: 0, whiteScore: 0 },
+                      isCrawford: false,
+                      recordMoves: true,
+                      rule: 'standard',
+                      position: {
+                          ...conf.position,
+                          positionID: '',
+                          isValid: true,
+                          toPlay: 'OPENING',
+                          presetRoll: false,
+                      },
+                      autoOp:
+                          mode === 'computer'
+                              ? { red: true, white: false }
+                              : { red: false, white: false },
+                      playersConf:
+                          mode === 'computer'
+                              ? {
+                                    red: { name: 'Computer' },
+                                    white: { name: 'You' },
+                                }
+                              : defaultPlayersConf,
+                  }
+
+        setState({
+            ...quickConf,
+            tag: 'PLAY',
+            isTerminating: false,
+        })
+    }
     function toGameSetup(state: BGMainState): GameSetup {
         const { position } = state
         const absPos =
@@ -190,37 +229,103 @@ export function BGMain(props: BGMainProps) {
     }
     if (state.tag === 'CONF') {
         return (
-            <div id="conf">
-                <h2>Configuration</h2>
-                <h3>Record Moves</h3>
-                {recordMovesConf(state)}
-                <h3>Match Point</h3>
-                {matchPointConf(state)}
-                <h4>Score</h4>
-                {matchScoreConf(state)}
-                <p />
-                <h3>Players name</h3>
-                {playersConf(state)}
-                <h3>CPU plays</h3>
-                {autoOpConf(state)}
-                <h3>Rule</h3>
-                {gameRuleConf(state)}
-                <h3>Position</h3>
-                {positionConf(state)}
-                <hr />
-                <Button
-                    id="startBGMatch"
-                    onClick={() => {
-                        const newState: BGMainPlayState = {
-                            ...state,
-                            tag: 'PLAY',
-                            selected: state.selected,
-                            isTerminating: false,
-                        }
-                        setState(newState)
-                    }}
-                />
-            </div>
+            <main id="conf" className="landing-shell">
+                <section className="landing-copy" aria-labelledby="landing-title">
+                    <p className="eyebrow">A pocket-size race around the board</p>
+                    <h1 id="landing-title">Bring every checker home.</h1>
+                    <p className="landing-intro">
+                        Play a clean three-point match against the local
+                        computer, or pass the board across the table. No
+                        account. No ads. No casino noise.
+                    </p>
+                    <div className="quick-actions">
+                        <Button
+                            id="playComputer"
+                            className="button-primary"
+                            onClick={() => startGame(state, 'computer')}
+                        >
+                            Play against computer
+                        </Button>
+                        <Button
+                            id="playLocal"
+                            className="button-secondary"
+                            onClick={() => startGame(state, 'local')}
+                        >
+                            Two players
+                        </Button>
+                    </div>
+                    <p className="local-note">
+                        Runs entirely in this browser. The computer is modest,
+                        local, and free.
+                    </p>
+                </section>
+
+                <aside className="deal-slip" aria-label="Match setup">
+                    <p className="slip-number">Match slip / 01</p>
+                    <h2>Choose your table.</h2>
+                    <div className="checker-motif" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                    </div>
+                    <p>
+                        Quick play uses standard rules, a three-point match,
+                        and automatic move recording.
+                    </p>
+                    <details className="advanced-settings">
+                        <summary>Set up another kind of match</summary>
+                        <div className="advanced-content">
+                            <fieldset>
+                                <legend>Record</legend>
+                                {recordMovesConf(state)}
+                            </fieldset>
+                            <fieldset>
+                                <legend>Match length</legend>
+                                <div className="choice-grid">
+                                    {matchPointConf(state)}
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend>Starting score</legend>
+                                <div className="inline-fields">
+                                    {matchScoreConf(state)}
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend>Players</legend>
+                                <div className="inline-fields player-fields">
+                                    {playersConf(state)}
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend>Computer controls</legend>
+                                <div className="choice-grid compact">
+                                    {autoOpConf(state)}
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend>Rules</legend>
+                                <div className="choice-grid">
+                                    {gameRuleConf(state)}
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend>Position</legend>
+                                <div className="position-settings">
+                                    {positionConf(state)}
+                                </div>
+                            </fieldset>
+                            <Button
+                                id="startBGMatch"
+                                className="button-primary"
+                                onClick={() => startGame(state, 'custom')}
+                            >
+                                Start custom match
+                            </Button>
+                        </div>
+                    </details>
+                </aside>
+            </main>
         )
     } else {
         const gameSetup: GameSetup = toGameSetup(state)
@@ -247,35 +352,58 @@ export function BGMain(props: BGMainProps) {
 
         if (state.selected === 'Cubeless') {
             return (
-                <Fragment>
+                <div className="play-shell">
+                    {gameHeader(state)}
                     <Cubeless {...bgMatchProps} key={matchKey} />
-                    {autoOpConf(state)}
-                    {!state.isTerminating && (
-                        <Button
-                            id="term"
-                            onClick={() => {
-                                setState({ ...state, isTerminating: true })
-                            }}
-                        />
-                    )}
-                </Fragment>
+                    {tableOptions(state)}
+                </div>
             )
         }
         return (
-            <Fragment>
+            <div className="play-shell">
+                {gameHeader(state)}
                 <CubefulMatch {...bgMatchProps} key={matchKey} />
-                <div id="conf">
-                    {autoOpConf(state)}
-                    {!state.isTerminating && (
-                        <Button
-                            id="term"
-                            onClick={() => {
-                                setState({ ...state, isTerminating: true })
-                            }}
-                        />
-                    )}
+                {tableOptions(state)}
+            </div>
+        )
+    }
+
+    function gameHeader(state: BGMainPlayState) {
+        return (
+            <header className="game-header">
+                <div>
+                    <p className="eyebrow">ProxyGammon table</p>
+                    <div className="game-match-label">
+                        {state.selected === 'Unlimited'
+                            ? 'Unlimited match'
+                            : state.selected === 'Cubeless'
+                            ? 'Cubeless game'
+                            : `${matchChoiceSet[state.selected].len}-point match`}
+                    </div>
                 </div>
-            </Fragment>
+                {!state.isTerminating && (
+                    <Button
+                        id="term"
+                        className="button-quiet"
+                        onClick={() => {
+                            setState({ ...state, isTerminating: true })
+                        }}
+                    >
+                        New match
+                    </Button>
+                )}
+            </header>
+        )
+    }
+
+    function tableOptions(state: BGMainPlayState) {
+        return (
+            <details className="table-options">
+                <summary>Table options</summary>
+                <div className="choice-grid compact">
+                    {autoOpConf(state)}
+                </div>
+            </details>
         )
     }
     function recordMovesConf(state: BGMainConfState) {
@@ -505,7 +633,9 @@ export function BGMain(props: BGMainProps) {
                         <Button
                             id="execTerm"
                             onClick={() => returnToConf(curState)}
-                        />
+                        >
+                            Return to setup
+                        </Button>
                         <Button
                             id="cancelTerm"
                             onClick={() => {
@@ -514,7 +644,9 @@ export function BGMain(props: BGMainProps) {
                                     isTerminating: false,
                                 })
                             }}
-                        />
+                        >
+                            Keep playing
+                        </Button>
                     </Buttons>
                 </Fragment>
             </Dialog>

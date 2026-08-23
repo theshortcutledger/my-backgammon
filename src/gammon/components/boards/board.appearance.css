@@ -1,11 +1,14 @@
 /* 盤面の外枠 */
 .board {
-    margin: 5px;
+    margin: 6px;
     border-color: var(--boardColor);
     border-style: solid;
     border-width: calc(var(--pieceSize) * 0.5 + 3px)
         calc(var(--pieceSize) * 0.5);
     background-color: var(--boardBackgroundColor);
+    border-radius: 4px;
+    box-shadow: 0 18px 34px rgba(36, 38, 34, .18), 0 2px 0 var(--clay-dark);
+    overflow: hidden;
 }
 
 /* インナー・アウターと、左右のバーとの境界 */
@@ -23,35 +26,42 @@
 
 /* ベアオフの駒の置き場 */
 .goal {
-    background-color: lightgray;
+    background-color: #d9d0bf;
 }
 
 /* 座標表記 */
 .posIndex {
-    color: white;
+    color: rgba(255, 255, 255, .8);
     font-size: calc(var(--pieceSize) * 0.4);
 }
 
 /* 配色・サイズパラメーター */
 :root {
-    --pieceSize: 32px;
-    --diceSize: 36px;
+    --pieceSize: calc((100vw - 48px) / 18);
+    --diceSize: calc(var(--pieceSize) * 1.08);
     --dicePipSize: 70%;
 
-    --boardColor: gray;
-    --boardBackgroundColor: whitesmoke;
+    --boardColor: #29382b;
+    --boardBackgroundColor: #d9d0bf;
 
-    --triangleColorEven: darkslategray;
-    --triangleColorOdd: lightgray;
+    --triangleColorEven: #526646;
+    --triangleColorOdd: #a47758;
 
-    --whiteSideColor: white;
-    --whiteSideDicePipColor: black;
+    --whiteSideColor: #f6f0df;
+    --whiteSideDicePipColor: #242622;
 
-    --redSideColor: crimson;
-    --redSideDicePipColor: white;
+    --redSideColor: #9a583d;
+    --redSideDicePipColor: #fff9ec;
 
-    --cubeColor: black;
-    --cubeFontColor: white;
-    --cubeMaxColor: darkgray;
-    --cubeBorderColor: black;
+    --cubeColor: #242622;
+    --cubeFontColor: #fff9ec;
+    --cubeMaxColor: #77766f;
+    --cubeBorderColor: #11120f;
+}
+
+@media (min-width: 696px) {
+    :root {
+        --pieceSize: 36px;
+        --diceSize: 39px;
+    }
 }

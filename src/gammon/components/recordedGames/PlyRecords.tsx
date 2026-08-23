@@ -45,7 +45,7 @@ export function PlyRecords<T>(props: PlyRecordsProps<T>) {
     const [direction, setDirection] = useState(defaultDirection)
 
     // フォーカスの自動移動: refが指定された要素にフォーカスする
-    const ref = createRef<HTMLDivElement>()
+    const ref = createRef<HTMLButtonElement>()
 
     // refは、selected番目の要素か、それがなければ最下段の要素
     function genRef(index: number) {
@@ -68,10 +68,12 @@ export function PlyRecords<T>(props: PlyRecordsProps<T>) {
         <div id={'recordsAndConf'}>
             <div id={'directionCheckbox'}>
                 <input
+                    id="fixed-index"
                     type={'checkbox'}
                     checked={direction === defaultDirection}
                     onChange={switchDirection}
                 />
+                <label htmlFor="fixed-index">Fixed index</label>
             </div>
             <div id={'scrollPane'}>
                 <table className={'records'}>
@@ -106,14 +108,17 @@ export function PlyRecords<T>(props: PlyRecordsProps<T>) {
                                                 : '')
                                         }
                                         key={index}
-                                        onClick={() =>
-                                            dispatcher(index, plyState.state)
-                                        }
                                     >
                                         <td>
-                                            <div {...genRef(index)}>
+                                            <button
+                                                type="button"
+                                                className="record-select"
+                                                aria-label={`Review move ${index + 1}`}
+                                                onClick={() => dispatcher(index, plyState.state)}
+                                                {...genRef(index)}
+                                            >
                                                 {index + 1}
-                                            </div>
+                                            </button>
                                         </td>
                                         <td>
                                             <div className={piecemark} />
@@ -138,12 +143,17 @@ export function PlyRecords<T>(props: PlyRecordsProps<T>) {
                                     : '')
                             }
                             key={plyStates.length}
-                            onClick={() => dispatcher(plyStates.length)}
                         >
                             <td>
-                                <div {...genRef(plyStates.length)}>
+                                <button
+                                    type="button"
+                                    className="record-select"
+                                    aria-label="Review latest position"
+                                    onClick={() => dispatcher(plyStates.length)}
+                                    {...genRef(plyStates.length)}
+                                >
                                     {plyStates.length + 1}
-                                </div>
+                                </button>
                             </td>
                             <td>
                                 <div />

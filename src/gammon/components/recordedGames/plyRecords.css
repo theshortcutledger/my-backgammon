@@ -1,50 +1,41 @@
 /* ゲームログはいずれ内容に応じて強調表示したい */
 #recordsAndConf {
-    display: flex;
-    flex-flow: row-reverse;
-}
-
-#resume {
-    background-color: darkslategray;
-    color: white;
-    width: 20%;
-    padding: 5px 10px;
-    margin: 10px;
-    justify-content: center;
-}
-
-#resume.disabled {
-    background-color: lightgray;
+    display: block;
 }
 
 #scrollPane {
     overflow-y: auto;
-    height: 75vh;
-    width: 350px;
+    max-height: min(68vh, 640px);
+    width: 100%;
+    border-top: 1px solid var(--border);
 }
 
 /* 座標表示スタイル切り替えチェックボックス */
 #directionCheckbox > input {
-    transform: rotate(90deg);
+    accent-color: var(--moss);
 }
 
 #directionCheckbox {
-    writing-mode: vertical-lr;
-    text-orientation: sideways;
-}
-
-#directionCheckbox:after {
-    content: 'Use fixed index';
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 11px;
 }
 /* ムーブ履歴の表示 */
 
 table.records {
-    width: 330px;
+    width: 100%;
     border-collapse: collapse;
+    font-size: 12px;
 }
 
-table.records {
-    border: gray solid 1px;
+.records caption {
+    padding: 12px 5px;
+    color: var(--ink);
+    font: 700 15px/1.2 var(--display);
+    text-align: left;
 }
 
 col#numCol {
@@ -64,7 +55,8 @@ col#movesCol {
 }
 
 .records td {
-    padding: 5px;
+    padding: 7px 5px;
+    border-bottom: 1px solid rgba(201, 193, 178, .6);
 }
 
 .records td:nth-child(+ 1) {
@@ -72,12 +64,12 @@ col#movesCol {
 }
 
 tr.record.selected {
-    background-color: lightblue;
+    background-color: #dce3d5;
 }
 
 .pieceMark.red {
     border: gray solid 1px;
-    background-color: crimson;
+    background-color: var(--redSideColor);
     border-radius: 50%;
     height: 12px;
     width: 12px;
@@ -85,16 +77,32 @@ tr.record.selected {
 
 .pieceMark.white {
     border: black solid 1px;
-    background-color: white;
+    background-color: var(--whiteSideColor);
     border-radius: 50%;
     height: 12px;
     width: 12px;
 }
 
 .record:nth-child(2n + 1) {
-    background-color: #eeeeee;
+    background-color: rgba(255, 255, 255, .32);
 }
 
 .record:nth-child(2) {
-    background-color: white;
+    background-color: transparent;
+}
+
+.record-select {
+    width: 28px;
+    min-height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+}
+
+.record-select:hover {
+    background: var(--paper-light);
 }

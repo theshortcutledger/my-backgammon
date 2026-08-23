@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#f2efe6"/>
+  <circle cx="64" cy="64" r="43" fill="#29382b"/>
+  <path d="M24 103 64 25l40 78Z" fill="#a47758"/>
+  <circle cx="64" cy="64" r="24" fill="#f8f3e7" stroke="#242622" stroke-width="4"/>
+  <text x="64" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#242622">PG</text>
+</svg>

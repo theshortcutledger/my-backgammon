@@ -113,16 +113,17 @@ export function CubefulGame(props: CubefulGameProps) {
     }
 
     return (
-        <Fragment>
+        <div className="game-surface">
+            <PlyInfo {...plyInfoProps} />
+            <CubefulGameBoard {...cbProps} />
             {showPositionIDs && (
-                <Fragment>
+                <details className="technical-ids">
+                    <summary>Position details</summary>
                     <MatchID matchState={matchState} gameState={gameState} />
                     <PositionID points={sgState.boardState.points} />
-                </Fragment>
+                </details>
             )}
-            <CubefulGameBoard {...cbProps} />
-            <PlyInfo {...plyInfoProps} />
-        </Fragment>
+        </div>
     )
 }
 

@@ -30,8 +30,8 @@ export function CubeResponseDialog(props: CubeResponseDialogProps) {
                 <Buttons>
                     <Fragment>
                         {' '}
-                        <Button id="take" onClick={() => props.onTake()} />
-                        <Button id="pass" onClick={() => props.onPass()} />
+                        <Button id="take" onClick={() => props.onTake()}>Take</Button>
+                        <Button id="pass" onClick={() => props.onPass()}>Pass</Button>
                     </Fragment>
                 </Buttons>
             </div>

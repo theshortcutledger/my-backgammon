@@ -53,7 +53,9 @@ export function ResignDialog(props: ResignDialogProps) {
                         <Button
                             id="cancel"
                             onClick={resignEventHandlers.onCancelResign}
-                        />
+                        >
+                            Cancel
+                        </Button>
                     </Fragment>
                 ) : (
                     <Fragment>
@@ -79,7 +81,9 @@ export function ResignDialog(props: ResignDialogProps) {
                             id="cancelResign"
                             role="cancel-resign"
                             onClick={resignEventHandlers.onCancelResign}
-                        />
+                        >
+                            Cancel
+                        </Button>
                     </Fragment>
                 )}
             </Buttons>
@@ -102,14 +106,18 @@ export function ResignDialog(props: ResignDialogProps) {
                     onClick={() =>
                         resignEventHandlers.onAcceptResign?.(resignState)
                     }
-                />
+                >
+                    Accept
+                </Button>
                 <Button
                     id="rejectResign"
                     role="reject-resign"
                     onClick={() =>
                         resignEventHandlers.onRejectResign?.(resignState)
                     }
-                />
+                >
+                    Reject
+                </Button>
             </Buttons>
         </Dialog>
     ) : null
@@ -128,7 +136,9 @@ export function ResignDialog(props: ResignDialogProps) {
                         resignState.isRed
                     )
                 }}
-            />
+            >
+                Offer {format(offer)}
+            </Button>
         )
     }
 }

@@ -6,12 +6,13 @@ import { SelectableStateListeners } from './useSelectableState'
 
 import './recordedGame.css'
 import { PlayersConf } from '../PlayersConf'
+import { Button } from '../uiparts/Button'
 
 export function RecordedGame<T>(
     props: {
         children: JSX.Element
         matchRecord: MatchRecord<T>
-        playersConf:PlayersConf
+        playersConf: PlayersConf
         index: number | undefined
     } & SelectableStateListeners<T>
 ) {
@@ -61,27 +62,34 @@ export function RecordedGame<T>(
         },
     }
 
-    const matchRecordText = formatMatchRecord(matchRecord,playersConf.red.name, playersConf.white.name)
+    const matchRecordText = formatMatchRecord(
+        matchRecord,
+        playersConf.red.name,
+        playersConf.white.name
+    )
     return (
         <div id={'main'}>
             <div id={'boardPane'}>
                 {children}
-                <CopyTextButton
-                    getText={() => matchRecordText}
-                />
-                <div id={'matchRecord'}>
-                    <pre>{matchRecordText}</pre>
-                </div>
+                <details className="record-details">
+                    <summary>Game record</summary>
+                    <CopyTextButton getText={() => matchRecordText} caption="Copy record" />
+                    <div id={'matchRecord'}>
+                        <pre>{matchRecordText}</pre>
+                    </div>
+                </details>
             </div>
             <div id={'recordsPane'}>
-                <div>
-                    <div
+                <div className="records-heading">
+                    <span>Move log</span>
+                    <Button
                         id={'resume'}
-                        className={'button' + (isLatest ? ' disabled' : '')}
+                        className={isLatest ? 'disabled' : ''}
+                        disabled={isLatest}
                         onClick={doResumeState}
                     >
-                        Go back
-                    </div>
+                        Resume here
+                    </Button>
                 </div>
                 <PlyRecords {...plyRecordsProps} />
             </div>

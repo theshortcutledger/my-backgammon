@@ -3,7 +3,7 @@
     height: var(--pieceSize);
 
     
-    border-radius: 2pt;
+    border-radius: 3px;
     border: 1pt solid var(--cubeBorderColor);
     margin: calc(var(--pieceSize) * 0.25);
 
@@ -11,10 +11,11 @@
     color: var(--cubeFontColor);
 
     font-size: calc(var(--pieceSize) * 0.5);
-    display:flex;
+    display: flex;
     align-items:center;
     line-height: var(--pieceSize);
     justify-content: center;
+    box-shadow: 0 2px 3px rgba(0,0,0,.3);
 }
 
 .cube.MAX, .cube.CRAWFORD {

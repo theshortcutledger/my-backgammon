@@ -1,5 +1,13 @@
-import "./button.css"
+import './button.css'
 
-export function Button(props:JSX.IntrinsicElements['div']) {
-    return <div className="button" {...props}/>
+export function Button(props: JSX.IntrinsicElements['button']) {
+    const { className = '', type = 'button', ...buttonProps } = props
+
+    return (
+        <button
+            type={type}
+            className={`button ${className}`.trim()}
+            {...buttonProps}
+        />
+    )
 }

@@ -1,20 +1,78 @@
 #main {
-    display: flex;
-    flex-flow: row;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(245px, 310px);
+    gap: clamp(18px, 3vw, 40px);
+    align-items: start;
+    font-family: var(--sans);
+}
 
-    font-family: sans-serif;
+#boardPane {
+    min-width: 0;
+}
+
+.game-surface {
+    min-width: 0;
 }
 
 #recordsPane {
-    margin: 5px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid var(--border);
+    background: rgba(251, 248, 239, .65);
+}
+
+.records-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.records-heading #resume {
+    min-height: 30px;
+    padding: 6px 9px;
+    font-size: 10px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.record-details,
+.technical-ids {
+    max-width: 720px;
+    margin: 16px auto 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.record-details #copy {
+    margin-top: 10px;
 }
 
 /* マッチログ */
 #matchRecord > pre {
-    margin: 5px;
-    border: gray solid 1px;
+    max-height: 220px;
+    margin: 10px 0 0;
+    padding: 10px;
+    border: var(--border) solid 1px;
+    background: var(--paper-light);
+    font: 11px/1.4 'Lucida Console', 'Consolas', 'Courier New', monospace;
+    overflow: auto;
+    white-space: pre-wrap;
+}
 
-    font-family: 'Lucida Console', 'Consolas', 'Courier New', monospace;
-    overflow-y: auto;
-    height: 200px;
+@media (max-width: 900px) {
+    #main {
+        grid-template-columns: 1fr;
+    }
+
+    #recordsPane {
+        width: min(100%, 720px);
+        margin-inline: auto;
+    }
 }

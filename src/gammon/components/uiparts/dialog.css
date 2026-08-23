@@ -11,13 +11,14 @@
 }
 
 .dialog {
-    background: white;
+    background: var(--paper-light);
 
-    width: 75%;
-    height: calc(var(--pieceSize) * 4);
-    padding: 0 0;
+    width: min(82%, 520px);
+    min-height: calc(var(--pieceSize) * 4);
+    padding: 12px;
     margin: 0 0;
-    border: 1px solid black;
+    border: 1px solid var(--ink);
+    box-shadow: 8px 8px 0 rgba(36,38,34,.24);
 
     display: flex;
     flex-flow: column;
@@ -26,9 +27,14 @@
 }
 
 .dialog .caption {
-    height: calc(var(--pieceSize) * 1);
+    min-height: calc(var(--pieceSize) * 1);
     display: flex;
     flex-flow: column;
     justify-content: center;
     align-items: center;
+}
+
+.dialog .button {
+    min-height: 34px;
+    padding: 8px 12px;
 }

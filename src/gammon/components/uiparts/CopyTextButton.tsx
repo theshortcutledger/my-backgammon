@@ -12,11 +12,12 @@ export function CopyTextButton(props: {
     // CopyMatchLogのメッセージの解除
     useEffect(() => {
         if (runAnimation) {
-            setTimeout(() => {
+            const timer = setTimeout(() => {
                 setRunAnimation(false)
             }, timeOut)
+            return () => clearTimeout(timer)
         }
-    })
+    }, [runAnimation, timeOut])
     if (navigator?.clipboard === undefined) {
         return null
     }
@@ -25,15 +26,14 @@ export function CopyTextButton(props: {
             <div
                 id={'copiedMessage'}
                 className={runAnimation ? 'runAnimation' : 'disabled'}
+                aria-live="polite"
             >
                 copied.
             </div>
-            <div
+            <button
+                type="button"
                 id={'copyMatchRecords'}
-                className={
-                    'button' +
-                    (navigator?.clipboard === undefined ? ' disabled' : '')
-                }
+                className="button"
                 onClick={() => {
                     const text = getText()
                     navigator?.clipboard?.writeText(text).then(() => {
@@ -42,7 +42,7 @@ export function CopyTextButton(props: {
                 }}
             >
                 {caption}
-            </div>
+            </button>
         </div>
     )
 }
